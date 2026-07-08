@@ -6,5 +6,9 @@ import (
 )
 
 func main() {
-	fmt.Printf("Hello, %s\n", os.Args[1])
+	if len(os.Args) > 1 {
+		fmt.Println("Hello,", os.Args[1])
+	} else {
+		fmt.Println("Hello, world!")
+	}
 }
