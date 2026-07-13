@@ -2,7 +2,7 @@ package main
 
 import "fmt"
 
-func do(b []int) int {
+func doSlice(b []int) int {
 	b[0] = 0
 	fmt.Printf("b@ %p\n", b)
 	return b[1]
@@ -11,6 +11,6 @@ func do(b []int) int {
 func main() {
 	a := []int{1, 2, 3}
 	fmt.Printf("a@ %p\n", a)
-	v := do(a)
+	v := doSlice(a)
 	fmt.Println(a, v)
 }
