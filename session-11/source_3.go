@@ -13,7 +13,7 @@ type Employee struct {
 }
 
 func main() {
-	c := map[string]*Employee{}
+	c := map[string]*Employee{} // Most of the time, declare a map to struct pointers, not structs !! `c := map[string]Employee{}`
 
 	c["Alaa"] = &Employee{"Alaa", 1, nil, time.Now()}
 	c["Alaa"].Number++ // This is invalid, cannot assign to struct field in a map in case: `c := map[string]Employee{}`
