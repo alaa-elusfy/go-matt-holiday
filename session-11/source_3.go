@@ -16,10 +16,11 @@ func main() {
 	c := map[string]*Employee{}
 
 	c["Alaa"] = &Employee{"Alaa", 1, nil, time.Now()}
+	c["Alaa"].Number++ // This is invalid, cannot assign to struct field in a map in case: `c := map[string]Employee{}`
 	c["John"] = &Employee{
 		Name:   "John",
 		Number: 2,
-		Boss:   c["Alaa"],
+		Boss:   c["Alaa"], // We can not take the address of a map entry &c["Alaa"] < This is invalid
 		Hired:  time.Now(),
 	}
 
