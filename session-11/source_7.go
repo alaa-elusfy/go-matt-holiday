@@ -6,8 +6,9 @@ import (
 )
 
 type Response struct {
-	Page  int      `json:"page"`
-	Words []string `json:"words,omitempty"`
+	Page int `json:"page"` // Fields start with capital letters are exported, and json encodes them, else it will not, if they are in lowercase.
+	//Private fields of a struct are not exported, and not encoded
+	Words []string `json:"words,omitempty"` // omitempty: if it is empty don't show it
 }
 
 func main() {
