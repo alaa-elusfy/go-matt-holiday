@@ -38,6 +38,12 @@ func main() {
 		var item todo
 
 		err = json.Unmarshal(body, &item)
+
+		if err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(-1)
+		}
+
 		fmt.Printf("%#v\n", item)
 	}
 }
